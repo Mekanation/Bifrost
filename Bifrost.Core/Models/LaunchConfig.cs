@@ -83,6 +83,12 @@ namespace Bifrost.Core.Models
 
         public string CustomArguments { get; set; } = string.Empty;
 
+        // Game patches (applied from the selected server's signed release)
+        public bool EnableGamePatches { get; set; } = true;
+        public bool PatchUiScale { get; set; } = false;
+        public bool PatchMovablePanels { get; set; } = false;
+        public bool PatchLootFilter { get; set; } = false;
+
         // Logging
         public bool EnableLogging { get; set; } = false;
         public bool OverrideLoggingLevel { get; set; } = false;

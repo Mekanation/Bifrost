@@ -23,6 +23,7 @@ public partial class EditServerWindow : Window
         NameTextBox.Text = serverInfo.Name;
         SiteConfigUrlTextBox.Text = serverInfo.SiteConfigUrl;
         NewsFeedUrlTextBox.Text = serverInfo.NewsFeedUrl;
+        PatchUrlTextBox.Text = serverInfo.PatchUrl;
     }
 
     #region Event Handlers
@@ -46,9 +47,13 @@ public partial class EditServerWindow : Window
         string newsFeedUrl = NewsFeedUrlTextBox.Text.Trim();
         // news feed can be empty
 
+        // patch URL can be empty
+        string patchUrl = PatchUrlTextBox.Text?.Trim() ?? string.Empty;
+
         _serverInfo.Name = name;
         _serverInfo.SiteConfigUrl = siteConfigUrl;
         _serverInfo.NewsFeedUrl = newsFeedUrl;
+        _serverInfo.PatchUrl = patchUrl;
         HasChanged = true;
 
         Close();

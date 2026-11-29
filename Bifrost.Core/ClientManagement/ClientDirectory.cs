@@ -21,6 +21,7 @@ namespace Bifrost.Core.ClientManagement
         private string _executableDirectory64 = string.Empty;
         private string _executableName = string.Empty;
 
+        internal string DirectoryPath { get => _directoryPath; }
         internal string ExecutablePath32 { get => IsInitialized ? Path.Combine(_executableDirectory32, _executableName) : string.Empty; }
         internal string ExecutablePath64 { get => IsInitialized && Supports64 ? Path.Combine(_executableDirectory64, _executableName) : string.Empty; }
         internal bool Supports64 { get; private set; }  // Only versions 1.26.0.119 (2014-09-12) and up have Win64 executables

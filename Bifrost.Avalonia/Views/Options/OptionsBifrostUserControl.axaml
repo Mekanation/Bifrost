@@ -4,12 +4,24 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="540" d:DesignHeight="495"
              x:Class="Bifrost.Avalonia.Views.Options.OptionsBifrostUserControl">
+    <ScrollViewer>
     <StackPanel>
         <HeaderedContentControl Header="Theme">
             <Grid Grid.ColumnDefinitions="auto *" RowDefinitions="auto">
                 <Label Grid.Column="0" Grid.Row="0" Content="Selected Theme" />
                 <ComboBox Grid.Column="1" Grid.Row="0" x:Name="ThemeOverrideComboBox" />
             </Grid>
+        </HeaderedContentControl>
+
+        <HeaderedContentControl Header="Game Patches">
+            <StackPanel>
+                <CheckBox x:Name="EnableGamePatches" Content="Apply the server's game updates when I press Play" />
+                <CheckBox x:Name="PatchUiScale" Content="4K UI scale" />
+                <CheckBox x:Name="PatchMovablePanels" Content="Movable panels, /ui unlock (includes UI scale)" />
+                <CheckBox x:Name="PatchLootFilter" Content="Loot filter, /loot (includes UI scale)" />
+                <TextBlock TextWrapping="Wrap" Text="The loot filter hides Epic and lower gear until you change it. These three need the 64-bit game." />
+                <Button x:Name="RestoreGameFilesButton" Content="Restore Original Game Files" Click="RestoreGameFilesButton_Click" />
+            </StackPanel>
         </HeaderedContentControl>
 
         <HeaderedContentControl Header="News">
@@ -23,4 +35,5 @@
             </StackPanel>
         </HeaderedContentControl>
     </StackPanel>
+    </ScrollViewer>
 </UserControl>

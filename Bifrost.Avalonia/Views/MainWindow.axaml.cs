@@ -199,6 +199,24 @@ namespace Bifrost.Avalonia.Views
 
             BottomControlsGrid.IsEnabled = false;
 
+            // Update the game files for the selected server first. A failed update never blocks playing.
+            string versionText = VersionTextBlock.Text;
+            VersionTextBlock.Text = "Checking for game updates...";
+            var update = await Task.Run(_clientLauncher.UpdateGameFiles);
+            VersionTextBlock.Text = versionText;
+
+            if (update.Success == false)
+            {
+                DialogResult choice = await MessageBoxWindow.Show(this, $"{update.Message}\n\nPress OK to play anyway.",
+                    "Game Update", MessageBoxType.OKCancel);
+
+                if (choice != DialogResult.OK)
+                {
+                    BottomControlsGrid.IsEnabled = true;
+                    return;
+                }
+            }
+
             // Do the launch asynchronously because it may be delayed by an antivirus check.
             if (await Task.Run(_clientLauncher.Launch))
             {

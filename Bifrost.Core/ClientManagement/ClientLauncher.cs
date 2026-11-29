@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using Bifrost.Core.Models;
 using Bifrost.Core.News;
+using Bifrost.Core.Patching;
 using Bifrost.Core.Serialization;
 
 namespace Bifrost.Core.ClientManagement
@@ -82,6 +83,39 @@ namespace Bifrost.Core.ClientManagement
             JsonHelper.Save(ServerManager.ServerList, ServerListFileName, JsonContext.Default.ListServerInfo);
             JsonHelper.Save(LaunchConfig, LaunchConfigFileName, JsonContext.Default.LaunchConfig);
             JsonHelper.Save(GuiConfig, GuiConfigFileName, JsonContext.Default.GuiConfig);
+        }
+
+        /// <summary>
+        /// Brings the game files up to date for the selected server. The game can be launched either way.
+        /// </summary>
+        public PatchResult UpdateGameFiles()
+        {
+            ServerInfo serverInfo = ServerManager.GetServer(LaunchConfig.ServerIndex);
+
+            // Turned off by the player: leave the files exactly as they are
+            if (serverInfo == null || LaunchConfig.EnableGamePatches == false)
+                return PatchResult.Ok(0);
+
+            // The interface patches only exist for the 64-bit game
+            bool is64Bit = _clientDirectory.Supports64 && LaunchConfig.Force32Bit == false;
+            PatchOptions options = new()
+            {
+                UiScale = is64Bit && LaunchConfig.PatchUiScale,
+                MovablePanels = is64Bit && LaunchConfig.PatchMovablePanels,
+                LootFilter = is64Bit && LaunchConfig.PatchLootFilter,
+            };
+
+            return CreateGamePatcher().Update(serverInfo.EffectivePatchUrl(), options);
+        }
+
+        public PatchResult RestoreGameFiles()
+        {
+            return CreateGamePatcher().Restore();
+        }
+
+        private GamePatcher CreateGamePatcher()
+        {
+            return new(_clientDirectory.DirectoryPath, GamePatcher.BuiltInPublicKey());
         }
 
         public bool Launch()
