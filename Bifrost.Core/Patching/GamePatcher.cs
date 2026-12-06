@@ -223,7 +223,7 @@ namespace Bifrost.Core.Patching
                 throw new InvalidDataException("The update is not signed with the expected key.");
 
             PatchManifest manifest = JsonSerializer.Deserialize(manifestBytes, JsonContext.Default.PatchManifest);
-            if (manifest == null || manifest.Format != PatchManifest.CurrentFormat || manifest.Executable == null)
+            if (manifest == null || manifest.Format != PatchManifest.CurrentFormat)
                 throw new InvalidDataException("This launcher does not understand the update. A newer launcher may be needed.");
 
             return manifest;
@@ -237,22 +237,26 @@ namespace Bifrost.Core.Patching
             List<Change> changes = new();
             Dictionary<string, PatchedFileState> newState = new();
 
-            // Executable
+            // Executable. A release can be data files only (a server that just changes its .sip files):
+            // then a program patched by an earlier release is put back by the loop further down.
             PatchExecutable exe = manifest.Executable;
-            PatchVariant variant = null;
-            string variantName = options.ExecutableVariant;
-            if (variantName != null && exe.Variants.TryGetValue(variantName, out variant) == false)
-                return PatchResult.Fail("The server's update does not include the selected interface options.");
+            if (exe != null)
+            {
+                PatchVariant variant = null;
+                string variantName = options.ExecutableVariant;
+                if (variantName != null && exe.Variants.TryGetValue(variantName, out variant) == false)
+                    return PatchResult.Fail("The server's update does not include the selected interface options.");
 
-            HashSet<string> knownExe = [.. exe.Variants.Values.Select(v => v.Sha256), .. exe.OlderSha256];
-            Plan(ExecutableRelativePath, "plain", exe.OriginalSha256, knownExe, variant?.Sha256, variant?.Delta, variant?.DeltaSha256,
-                source, state, changes, newState);
+                HashSet<string> knownExe = [.. exe.Variants.Values.Select(v => v.Sha256), .. exe.OlderSha256];
+                Plan(ExecutableRelativePath, "plain", exe.OriginalSha256, knownExe, variant?.Sha256, variant?.Delta, variant?.DeltaSha256,
+                    source, state, changes, newState);
+            }
 
             // Data files
             foreach (PatchFile file in manifest.DataFiles)
             {
                 string relativePath = file.Path.Replace('\\', '/');
-                if (relativePath.StartsWith("Data/Game/", StringComparison.OrdinalIgnoreCase) == false)
+                if (relativePath.StartsWith("Data/Game/", StringComparison.OrdinalIgnoreCase) == false || relativePath.Contains("..") || relativePath.EndsWith(".sip.original", StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException($"The update tried to change a file outside the game data: {file.Path}");
 
                 HashSet<string> known = [file.Sha256, .. file.OlderSha256];
@@ -264,7 +268,7 @@ namespace Bifrost.Core.Patching
             foreach ((string relativePath, PatchedFileState file) in state.Files)
             {
                 if (newState.ContainsKey(relativePath) ||
-                    relativePath == ExecutableRelativePath ||
+                    (exe != null && relativePath == ExecutableRelativePath) ||
                     manifest.DataFiles.Any(f => f.Path.Replace('\\', '/') == relativePath))
                     continue;
 
@@ -349,6 +353,7 @@ namespace Bifrost.Core.Patching
                 {
                     "plain" => PatchData.Apply(content, patch),
                     "pak" => PatchData.ApplyPak(content, patch),
+                    "sip" => SipPatch.Apply(content, patch),
                     _ => throw new InvalidDataException("This launcher does not understand the update."),
                 };
             }

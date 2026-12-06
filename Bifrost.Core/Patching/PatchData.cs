@@ -139,12 +139,12 @@ namespace Bifrost.Core.Patching
             return output.ToArray();
         }
 
-        private static int ReadInt(ReadOnlySpan<byte> data, int offset)
+        internal static int ReadInt(ReadOnlySpan<byte> data, int offset)
         {
             return BinaryPrimitives.ReadInt32LittleEndian(data.Slice(offset, 4));
         }
 
-        private static byte[] DecodeLz4(ReadOnlySpan<byte> source, int size)
+        internal static byte[] DecodeLz4(ReadOnlySpan<byte> source, int size)
         {
             byte[] output = new byte[size];
             int i = 0, p = 0;
@@ -185,7 +185,7 @@ namespace Bifrost.Core.Patching
             return output;
         }
 
-        private static byte[] StoreLz4(byte[] data)     // an LZ4 block made of literals only
+        internal static byte[] StoreLz4(byte[] data)     // an LZ4 block made of literals only
         {
             using MemoryStream output = new();
             int length = data.Length;

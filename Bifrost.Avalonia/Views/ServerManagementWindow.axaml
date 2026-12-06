@@ -10,10 +10,11 @@
     <Grid RowDefinitions="* auto" Margin="20" RowSpacing="4">
         <ListBox Grid.Row="0" x:Name="ServerListBox" DoubleTapped="ServerListBox_DoubleTapped" />
 
-        <Grid Grid.Row="1" ColumnDefinitions="* * *" ColumnSpacing="4">
+        <Grid Grid.Row="1" ColumnDefinitions="* * * *" ColumnSpacing="4">
             <Button Grid.Column="0" Content="Add" x:Name="AddButton" Click="AddButton_Click" />
             <Button Grid.Column="1" Content="Edit" x:Name="EditButton" Click="EditButton_Click" />
             <Button Grid.Column="2" Content="Remove" x:Name="RemoveButton" Click="RemoveButton_Click" />
+            <Button Grid.Column="3" Content="Uninstall Server" x:Name="UninstallButton" Click="UninstallButton_Click" ToolTip.Tip="Put back the original game program and .sip files this launcher changed" />
         </Grid>
     </Grid>
 </Window>

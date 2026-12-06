@@ -118,6 +118,37 @@ public partial class ServerManagementWindow : Window
         RefreshServerListBox();
     }
 
+    private async void UninstallButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_clientLauncher == null)
+            return;
+
+        DialogResult dialogResult = await MessageBoxWindow.Show(this,
+            "Put back the original game program and the original .sip data files that this launcher changed for a server?\n" +
+            "Your loot filter settings files are not touched. Game updates stay off until you turn them on again in Options.",
+            "Uninstall Server", MessageBoxType.OKCancel);
+        if (dialogResult != DialogResult.OK)
+            return;
+
+        UninstallButton.IsEnabled = false;
+        var result = await Task.Run(_clientLauncher.RestoreGameFiles);
+        UninstallButton.IsEnabled = true;
+
+        string message = result.Success && result.FilesChanged == 0
+            ? "There was nothing to uninstall."
+            : result.Message;
+
+        // Otherwise the next Play would just put the patches back
+        if (result.Success && result.FilesChanged > 0)
+        {
+            _clientLauncher.LaunchConfig.EnableGamePatches = false;
+            _clientLauncher.SaveData();
+            message += "\nGame updates are now turned off.";
+        }
+
+        await MessageBoxWindow.Show(this, message, "Uninstall Server");
+    }
+
     private void ServerListBox_DoubleTapped(object sender, TappedEventArgs e)
     {
         // treat it as an edit button click, quick and dirty, but it works.

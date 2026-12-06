@@ -27,3 +27,10 @@ publish a new release without it.
 
 The launcher trusts one key, so only that key's owner can publish patches for it. The executable patches change
 program code: whoever holds the private key can change what runs on players' computers.
+
+## Publishing .sip edits
+
+`Bifrost.PatchTool sipdiff <unmodified .sip> <edited .sip> <output folder> --key <private key>` compares the two archives
+entry by entry and writes a small signed patch (changed entries as edits, added entries, removed entries). The launcher
+backs up the player's original (`<file>.original`), rebuilds the file from it, checks the hash and keeps the backup for
+Restore / Uninstall Server. A release may contain only `.sip` patches (no executable section).
