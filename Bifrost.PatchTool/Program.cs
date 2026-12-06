@@ -207,7 +207,9 @@ static int Package(string input, string output, string privateKeyPath, long rele
             manifest.Executable.Variants[variant.Name] = new() { Sha256 = variant.Value.GetString(), Delta = name, DeltaSha256 = CopyDelta(input, name) };
         }
 
-        foreach (JsonElement file in source.RootElement.GetProperty("files").EnumerateArray())
+        // Data files are optional: the master patch no longer has any
+        List<JsonElement> dataFileList = source.RootElement.TryGetProperty("files", out JsonElement dataFiles) ? new List<JsonElement>(dataFiles.EnumerateArray()) : new List<JsonElement>();
+        foreach (JsonElement file in dataFileList)
         {
             string name = file.GetProperty("delta").GetString();
             manifest.DataFiles.Add(new()
