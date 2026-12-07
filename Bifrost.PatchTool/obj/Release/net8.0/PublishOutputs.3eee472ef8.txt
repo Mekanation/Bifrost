@@ -1,0 +1,8 @@
+E:\MHeroesClaude\Marvel Heroes Omega 2.16a Steam\Bifrost-updater\patchtool\Bifrost.PatchTool.exe
+E:\MHeroesClaude\Marvel Heroes Omega 2.16a Steam\Bifrost-updater\patchtool\Bifrost.PatchTool.dll
+E:\MHeroesClaude\Marvel Heroes Omega 2.16a Steam\Bifrost-updater\patchtool\Bifrost.PatchTool.deps.json
+E:\MHeroesClaude\Marvel Heroes Omega 2.16a Steam\Bifrost-updater\patchtool\Bifrost.PatchTool.runtimeconfig.json
+E:\MHeroesClaude\Marvel Heroes Omega 2.16a Steam\Bifrost-updater\patchtool\Bifrost.PatchTool.pdb
+E:\MHeroesClaude\Marvel Heroes Omega 2.16a Steam\Bifrost-updater\patchtool\System.ServiceModel.Syndication.dll
+E:\MHeroesClaude\Marvel Heroes Omega 2.16a Steam\Bifrost-updater\patchtool\Bifrost.Core.dll
+E:\MHeroesClaude\Marvel Heroes Omega 2.16a Steam\Bifrost-updater\patchtool\Bifrost.Core.pdb

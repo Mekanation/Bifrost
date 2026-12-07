@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "d18FZkTah6s=",
+  "success": true,
+  "projectFilePath": "E:\\MHeroesClaude\\Marvel Heroes Omega 2.16a Steam\\Bifrost-updater\\src\\Bifrost.PatchTool\\Bifrost.PatchTool.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\365\\.nuget\\packages\\system.servicemodel.syndication\\10.0.3\\system.servicemodel.syndication.10.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}
